@@ -1,0 +1,375 @@
+{
+  "name": "plt-web S",
+  "icons": 25,
+  "grid": 16.0,
+  "stroke": 1.4,
+  "cap": "round",
+  "join": "round",
+  "margin_min": 0.4,
+  "margin_abs": 0.2,
+  "min_gap": 1.0,
+  "min_counter": 1.3,
+  "snap": 0.5,
+  "edges_on_half_grid": 0.79,
+  "size": {
+    "median": 14.2,
+    "min": 11.2,
+    "max": 15.6,
+    "simple_min": 10.2
+  },
+  "radii": [
+    2.0
+  ],
+  "center": {
+    "tolerance": 0.55,
+    "box_centered": 19,
+    "trimmed_centered": 16
+  },
+  "detail": {
+    "strokes": [
+      1,
+      9
+    ],
+    "features": [
+      1,
+      16
+    ],
+    "length": [
+      14.4,
+      83.9
+    ]
+  },
+  "rules": [
+    "Center by outer bounds first; triangles are not lifted.",
+    "Compare how each side meets its bound: a side with several contacts or a flat edge is heavier than a single tip, so shift toward the single-tip side.",
+    "If the biggest part is fully symmetric, center mostly by that part.",
+    "Simple glyphs are a bit smaller than full icons.",
+    "An end may stop inside another stroke's ink (keeps the bigger shape's rounding). Not an error.",
+    "No ink-weight rule: match density of lines, shapes and level of detail.",
+    "Body plus a small protrusion (battery and its terminal): balance by the rubber band, the convex hull stretched around the ink, not by the outer box.",
+    "Strike-through (off) icons: the slash always goes through the centered standalone icon, which does not move or shrink. Cut the icon's lines back before the slash so there is clear space beside it; it reads better than lines running into the slash.",
+    "The smallest part of an icon (a bell's clapper) must not compete with the main shape or pull the visual balance when it is not the sense-forming piece: draw it as a short line or a trimmed shallow arc, and balance the icon on the part that carries the meaning.",
+    "Read a compound icon as its primitives: a main body (rectangle or circle) centered on the grid, an inner feature centered in the body, and additions (a camera's top tab) attached afterwards. Additions do not move or re-center the body.",
+    "Give each part visual weight by its importance: the part that carries the meaning is the largest, secondary parts (a funnel's spout, a tail) are shorter and lighter.",
+    "One slash for the whole set: 45°, from top-left (2.5, 2.5) to bottom-right (13.5, 13.5), through the frame center; the cut-back gap is always on the upper-right side of the slash. Never mirror or re-angle it per icon.",
+    "Every constructional part follows the set's rounding: boxes, lids, frames and doors get rounded corners (r2, smaller on small parts). A decorative part with curves (a gift's bow) does not make up for square corners on the construction.",
+    "No leftover tails: a line stops at its last junction or feature (a key's shaft ends in its last tooth). A stub running on past it carries no meaning and only adds optical noise.",
+    "Corners that look square next to rounded ones are a miss: a tag's tip and shoulders are rounded like its body.",
+    "Don't copy the real object's proportions. Fit it to the set's keyline so the icons keep one visual rhythm: a card or envelope is clearly wider than tall, but at the landscape keyline (14.2 × 12.2), not at its true ratio.",
+    "Use the current form of a metaphor, not a dated depiction (a cart is one clean handle-and-basket stroke with dot wheels).",
+    "Levels of construction. Primary: the shape that makes the icon recognisable (often the whole icon; it can be a feature of one seamless shape, like the sharp bottom-left corner that turns a rounded square into a comment). Secondary: extra clues (a window on a house). Tertiary, less frequent: detail and accent (notches on a key's tooth, decoration).",
+    "Combined icons: the primary icon stays exactly the same every time; the second icon adds sense and cuts into it. Choose the place for the second icon per primary: where the cut-off removes the fewest lines and touches the icon's sense least. Cut the primary's lines so they do not touch the second icon, and size the second icon to be readable (about 5 × 5 at 16px).",
+    "Density: every stroke has a safe stroke 2× its width. No other stroke may enter it unless the two connect (T, X) or cross.",
+    "Near-neighbours stay different. Comment and message look alike but have different usage cultures: a comment is very simple (a rounded square with one sharp corner), a message is a bubble with a real tail. Before drawing an icon, check which close concepts exist or may be asked for next, and do not spend a neighbour's form on it.",
+    "Search for geometric perfection: when two lines or edges are almost on the same level (the arrow and the box of external-link were 0.5 apart), make them exactly the same. Near-misses add chaos; shared levels make the icon geometrically clean.",
+    "Fill the keyline by default. Making an icon narrower or smaller than its keyline needs a reason (a simple glyph, a second icon to fit); without one it just looks thin beside the others.",
+    "Plain rectangles carry more visual weight than other shapes at the same size, so a fully rectangular body is drawn one step (about 1px) inside its keyline: wide enough not to look thin, small enough not to look bigger than its neighbours.",
+    "A dot or small detail must never sit on or intersect a line (a point on the end of a chart line): it merges into a blob and carries no sense. Either it stands clear by the safe stroke, or it is removed.",
+    "Single lines directed at the boundary (rays, sound lines, ticks) give an icon its size but not its weight. Balance on the body that carries the mass; don't let such lines push it off center or make it small.",
+    "Balance by weight, not by outline: a thin arc's top point weighs almost nothing, while closed or filled-looking parts (headphone cups, pills) weigh a lot. Put the heavy parts near the middle and let the thin arc reach toward the margin.",
+    "Avoid curves that overlay or run alongside each other: they blur into unclear geometry at small size. Curves should meet at points, at a clear angle, or stay well apart.",
+    "Cut to highlight: where a line runs into the part that matters (a slider track into its knob), cut the line back around that part with a real cut so it stands clear.",
+    "Use dots sparingly. An icon has construction parts that make the shape and significant parts that make the sense; a dot is allowed only when it is a significant part, a real clue (a cart's wheels, a ladybug's spots, a pin's point). No dots as decoration or as detail nobody needs or will see.",
+    "When a dot is used it is a zero-length line with round caps, drawn about 1.33× the stroke width (1.6 at a 1.2 stroke): a dot at stroke width looks optically smaller than the lines.",
+    "A cut leaves one full stroke width clear on each side of the second icon (the knocked-out band is three strokes wide).",
+    "Cuts must be clean. Never cut a piece of a line: either the cut severs the line all the way across or it does not touch it. Never leave a small corner or tail after a cut; remove the rest of that line entirely.",
+    "Strike-through slash: cut on one side only (the upper-right side, one full stroke width clear) and let the lines on the other side connect to the slash. This one-sided cut works for cross lines only, not for crosses, badges or other cut-offs, which are cut all round.",
+    "Critique every drawing for a second reading: could it be mistaken for something close in shape but unrelated in meaning (a closed umbrella read as a fishing lure on a hook)? If a wrong reading is as strong as the intended one, change the idea, not the details.",
+    "Rebalance after every fix: when a part is removed, shortened, cut or added, size and center are decided again by the icon's rule. Balance is the most important thing.",
+    "When the center model is unclear, the designer picks it in the review page's Centers switcher; apply the picks, don't guess numbers.",
+    "Size by rubber band to avoid anomalously small icons; don't scale up icons with few points (check, chevron, plus).",
+    "Four kinds of curve: shape curve (the form itself), general rounding (the style's radius, gives consistency), reduction (deliberately tighter or sharp: acute angles, small parts, sense-forming corners; don't round everything), full rounding (pill/capsule ends, valid in any style).",
+    "After a redraw, check the second reading again: bug without feelers plus a band reads as theta; compass with a cross bar reads as the letter A.",
+    "One shape makes the cut edge: the second icon's band only. Extra cut strokes that remove a tail start inside that band (butt cap); old cut shapes are deleted, not stacked.",
+    "Paired attachments (handles, ears) count as one mass and must not outweigh the forming shape; on a shape with a curved top they look dropped if centered on its box, so place them higher, on the straight part. Example: trophy c.",
+    "Sliders: push each knob to a side and drop the short side of its track entirely (no cut); alternate sides between rows; usually two rows, not three, because ring knobs make three too complex.",
+    "Settings neighbours: a dial with a pointer reads as a timer. Settings is a gear, sliders (two rows), or a rounded hexagon with a ring inside.",
+    "Complex cut-off (second icon with several lines or closed shapes): don't cut with circles or other shapes; just clip the primary's lines so they end (round or rectangle cap) before the second icon. The shaped cut stays for simple cross lines only.",
+    "Combined icons: the second icon (arrow on image) is not part of the primary. Make it bigger, push it further into the corner, and clear more space around it so it stays visible and clear.",
+    "Quadrant balance: split the slot into four at its center and weigh the ink in each. Mirror-symmetric axes are balanced by construction. On the others aim for even weight; perfect is rarely possible, so accept left/right 0.75–1.25 and top/bottom 0.7–1.3 (measured on the designer's own set). Pick the centering model with the least move that lands inside that range; bounds wins ties.",
+    "Arrow heads follow the shaft: built from the tangent at the tip (curved shafts too), barbs equal length and equal angle.",
+    "Arcs: shoulder lines and similar arcs use 1/3 to 2/5 of a circle, never a half circle. Canonical bust: head r2.75 at 8,4.75, shoulders M2.5 14A5.783 5.783 0 0 1 13.5 14.",
+    "Question mark: hook over the top, short stem, dot. Never a curl ending in a point.",
+    "Groups: equal heads in a row over one arc read as a paw or a three-headed monster; show one person in front and the others by edges or overlap.",
+    "Rows of the same element (slider rows) follow one rule, not random offsets: knobs right / left / center, matching widths.",
+    "Elements stacked in one icon share a width: a slider under a toggle spans the toggle's width, outer edges aligned.",
+    "A shaped cut only where the band crosses the line steeply. If the line runs nearly along the band (shoulder or dome under a plus arm), it gets shaved: end the line before the second icon with its cap instead.",
+    "Departments/units: different shapes (triangle, circle, square) say different parts of one whole better than repeated equal shapes; size them optically equal.",
+    "When fixing a touching end, decide where it should go: land it exactly on the line, or pull it clear. Never snap an end onto a frame or outline it was not meant to join.",
+    "Cutting: (1) point cut: remove the piece between two points, normal caps keep the safe line; (2) combined icons: second icon's rubber band grown by the safe line, point-cut the primary there, drop small leftovers; (3) shape cut only for filled icons or with fills. Exception: a cross line (slash, any angle) cuts with its shape and may cut one side only.",
+    "Fixed signs (@, ?, #, %, $, check, plus) allow few variants: same form, only rounder or tighter, circle or squircle, core size. Never a new form.",
+    "Quadrant weights count only lines that touch the outside space; enclosed lines (spine, hands, text lines) are skipped.",
+    "Curved arrows: the head follows the chord of the shaft's last head-length, not the tangent at the tip.",
+    "A second icon can be injected: put it in a ring that replaces the primary's corner, and the primary's lines end on the ring with no cut around it.",
+    "A flat line end beside a round edge sits about half a stroke inside it, to look aligned.",
+    "Small people in a group keep the canonical bust proportions; on a small head the neck stays at the safe-stroke minimum.",
+    "Fixed signs (@, bell) keep their identity: vary the rounding or silhouette, not the sign.",
+    "Pills carry fake width on their round ends: rows aligned to a pill are shorter on both ends, and balancing uses the pill's optical width.",
+    "Acute angles (under ~80°) between pieces of one line get 0.5–1px rounding (soap shape); crossings keep their X.",
+    "Two facing arcs keep only half the safe line between their closest points; lines keep the full safe line.",
+    "A cross line (now line, slash) cuts with its own shape on one side only: on one side the crossed lines join it, on the other they stop one safe line away.",
+    "Soft: inner content defines the frame (dots = calendar, lines = text, peak + sun = photo).",
+    "Soft: inner details stay near 40% of the main shape's line length; a second icon near 40-50%.",
+    "Soft: a variant changes the main outline, not only the details.",
+    "Soft: combine by inject (ring in the corner) > rubber band + safe line + point cut > shape cut (fills only); the second icon is its own icon, about 40-50% of the main shape.",
+    "Soft: shared parts (bust, bell, comment, @) keep canonical proportions when scaled or reused.",
+    "Reminder is a notification (bell, badge), never a clock, alarm or timer."
+  ],
+  "keylines": {
+    "circle": 15.2,
+    "square": 13.8,
+    "landscape": [
+      14.2,
+      12.2
+    ],
+    "portrait": [
+      12.2,
+      14.2
+    ],
+    "radius": 2,
+    "rings": [
+      8,
+      2.67
+    ]
+  },
+  "safe_stroke": 2,
+  "dot_scale": 1.33,
+  "quad_lr": [
+    0.75,
+    1.25
+  ],
+  "quad_tb": [
+    0.7,
+    1.3
+  ],
+  "approved": [
+    "signature--a: flowing handwritten scribble on a baseline (approved by the designer)",
+    "location--b: pin narrowing to a real tip over a ground arc of the same width (approved by the designer)",
+    "drop-off-location-pin--c: pin with a small rounded-square parcel in its head (approved by the designer)",
+    "user--a: canonical bust, head r2.75, 2/5 shoulders (approved by the designer)",
+    "users--b: trio, full front bust with two people behind as edge arcs (approved by the designer)",
+    "parcel--a: isometric cube with a tape strip across the top face (approved by the designer)",
+    "settings--a: pointy-top rounded hexagon with a ring inside (approved by the designer)",
+    "delete--b: tapered bin with a wide lid and a tab, plain body (approved by the designer)",
+    "copy--a: two rounded squares, back one peeking up-left (approved by the designer)",
+    "edit--c: short pencil with a rounded end above an underline (approved by the designer)",
+    "filter--c: three centered bars shrinking downward (approved by the designer)",
+    "signature--c: sign-here X mark, signature line and looping scribble (approved by the designer)",
+    "home--b: roof chevron with eaves over open walls (approved by the designer)"
+  ],
+  "grid_reference": {
+    "source": "designer's 24px guide in plt-web (examples section)",
+    "grid": 24,
+    "padding": 2,
+    "circle": 20,
+    "square": 18,
+    "portrait": [
+      16,
+      20
+    ],
+    "landscape": [
+      20,
+      16
+    ],
+    "keyline_radius": 2,
+    "center_rings": [
+      12,
+      4
+    ],
+    "quarter_lines": [
+      6,
+      12,
+      18
+    ],
+    "diagonals": "corner to corner, plus (4,0)-(20,24) and (8,0)-(16,24) and their rotations",
+    "stroke": 1.6,
+    "scaled_to_16": {
+      "padding": 1.33,
+      "circle": 13.33,
+      "square": 12,
+      "portrait": [
+        10.67,
+        13.33
+      ],
+      "landscape": [
+        13.33,
+        10.67
+      ],
+      "radius": 1.33,
+      "stroke": 1.07
+    },
+    "note": "examples, not rules: the 16px plt-web set measures larger (square 13.8) with stroke 1.2"
+  },
+  "set_memory": {
+    "caps": {
+      "round": 292
+    },
+    "joins": {
+      "round": 292
+    },
+    "stroke": {
+      "1.4": 293
+    },
+    "dot": {
+      "1.86": 24
+    },
+    "radii": {
+      "0.5": 6,
+      "0.75": 5,
+      "1.0": 3,
+      "1.25": 28,
+      "1.5": 2,
+      "2.0": 131,
+      "2.25": 5
+    },
+    "arcs": {
+      "quarter": 187,
+      "half": 86,
+      "other": 46,
+      "1/3 (120)": 21,
+      "2/5 (144)": 15
+    },
+    "arrow_barb": 3.6,
+    "arrow_barbs": [
+      3.0,
+      3.1,
+      3.11,
+      3.18,
+      3.5
+    ],
+    "parts": {
+      "arrow head": {
+        "size": 4.4,
+        "icons": 7
+      },
+      "arrow shaft": {
+        "size": 5.0,
+        "icons": 7
+      },
+      "badge ring": {
+        "size": 4.5,
+        "icons": 2
+      },
+      "bar": {
+        "size": 10.0,
+        "icons": 3
+      },
+      "body": {
+        "size": 12.0,
+        "icons": 7
+      },
+      "box": {
+        "size": 10.5,
+        "icons": 3
+      },
+      "cab": {
+        "size": 6.75,
+        "icons": 2
+      },
+      "card": {
+        "size": 13.0,
+        "icons": 3
+      },
+      "carton body": {
+        "size": 13.0,
+        "icons": 3
+      },
+      "cube outline": {
+        "size": 13.0,
+        "icons": 4
+      },
+      "dot": {
+        "size": 0.0,
+        "icons": 3
+      },
+      "edges to center": {
+        "size": 9.75,
+        "icons": 6
+      },
+      "frame": {
+        "size": 12.5,
+        "icons": 3
+      },
+      "head": {
+        "size": 4.6,
+        "icons": 16
+      },
+      "header rule": {
+        "size": 12.0,
+        "icons": 3
+      },
+      "knob": {
+        "size": 3.0,
+        "icons": 5
+      },
+      "lid": {
+        "size": 13.0,
+        "icons": 4
+      },
+      "line": {
+        "size": 3.0,
+        "icons": 9
+      },
+      "name line": {
+        "size": 4.8,
+        "icons": 2
+      },
+      "parcel": {
+        "size": 5.4,
+        "icons": 4
+      },
+      "parcel tape": {
+        "size": 2.8,
+        "icons": 2
+      },
+      "pill": {
+        "size": 14.0,
+        "icons": 2
+      },
+      "pin": {
+        "size": 12.5,
+        "icons": 5
+      },
+      "ring": {
+        "size": 12.5,
+        "icons": 5
+      },
+      "rings": {
+        "size": 3.0,
+        "icons": 8
+      },
+      "shoulders": {
+        "size": 8.36,
+        "icons": 13
+      },
+      "speed line": {
+        "size": 3.0,
+        "icons": 4
+      },
+      "square": {
+        "size": 7.5,
+        "icons": 7
+      },
+      "stem": {
+        "size": 10.0,
+        "icons": 3
+      },
+      "tape": {
+        "size": 3.5,
+        "icons": 8
+      },
+      "track": {
+        "size": 9.0,
+        "icons": 4
+      }
+    }
+  },
+  "locked": {
+    "safe_stroke": 2,
+    "rule": "Safe zone = a band twice the stroke width around every stroke; nothing enters it unless the strokes join. Facing arcs: half. Hard gate: no page or file leaves with a breach. Locked: a profile cannot lower it."
+  },
+  "radii_reduced": [
+    1.25,
+    0.75
+  ]
+}
