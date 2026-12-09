@@ -1,6 +1,6 @@
 ---
 name: icon-drawing
-description: Draw, check and review SVG icons so they match whatever icon style is in play. Use this whenever the user asks to draw, design, create, redraw, extend or fix an icon or icon set, add icons to an existing set, review icons for consistency, check optical balance or centering, analyze an icon style, or "x-ray" icons, even if they only say "make me an icon for X" or paste a Figma link to icons. Gives a pipeline from icon name to named parts built of atoms, and an x-ray tool that reads a drawn icon back as text and as an image, so nothing is drawn blind.
+description: Draw, check, review and judge SVG stroke icons so they match the icon style in play. Use this skill automatically whenever the work touches an icon: drawing, designing, creating, redrawing, reworking, extending or fixing an icon or icon set; adding icons to an existing set; reviewing icons against rules or for consistency; checking optical balance, centering, safe zones or stroke spacing; analysing or profiling an icon style; showing icons for feedback; or "x-ray", "review", "create-icon" or "icon-studio". Trigger it even when the user only says "make me an icon for X", names an icon, pastes SVG code, a Figma link to icons, or a list of icon names, and for any UI work that needs a new glyph. Don't use it for raster illustrations, photos or logos.
 ---
 
 # Icon drawing
@@ -11,11 +11,44 @@ Tool: `scripts/icon.py` (needs `numpy scipy pillow svgpathtools`; `pip install s
 
 **Fast path, for drawing in a batch or as an agent:** read only [references/card.md](references/card.md). It is one page: every rule as `ID` WHEN situation → DO action, a table from check findings to rules, and the batch workflow. Open a section of references/rules.md only when a card line points there and you need its reasons or examples. Read the rest of this file when you build a style, review a set, or change the tool.
 
+## When this skill applies (automatically)
+
+Use it without being asked whenever an icon is the work:
+- **Drawing:** "draw/make/create an icon for X", a list of icon names, "add icons for …", "redraw/rework this icon", a UI that needs a glyph that doesn't exist yet.
+- **Checking:** "is this icon right?", "check these icons", pasted SVG code, a Figma link to icons, "why does this look off-centre / heavy / small?".
+- **Style:** "what's the style of this set?", "make it match our icons", "profile these icons".
+- **Feedback:** "show me the icons", "let me vote on them", "what did I say about the icons?".
+
+Not for raster illustration, photos, mascots or logos.
+
+## Commands
+
+The four commands below work as slash commands where this skill is installed as a plugin (`/review`, `/xray`, `/create-icon`, `/icon-studio`), and as plain requests anywhere else ("review these icons", "icon studio for the drum set").
+
+| Command | What it does | How |
+|---|---|---|
+| **review** | Checks icons against the rules and shows a table: one row per icon, one column per rule area (safe line, build, size, detail, curves, cuts, badge, arrows, dots, balance), each cell ✓ or the worst finding with its rule ID. | `icon.py review <svgs> --style S -o review.html`: put the markdown table in the reply, publish the HTML when the user wants to keep it. Then name the 2–3 icons that most need work and why. |
+| **xray** | Shows the user's icons with their x-ray: lines, arcs, joins, safe zones, keylines, bounds and centres, with a legend, a 1×/2×/4× toggle and per-icon notes. | `icon.py xray <svgs> --style S -o xray.html`. Publish the page (artifact) or send the file. It refuses icons that break the safe line; `--force` only for your own look. |
+| **create-icon** | Draws new icons by the full workflow: pre-flight, composition plan, draw, `make` (≤3 rounds), critic pass, then the studio for the user's verdict. | Follow "Pre-flight", sections 2–4 and the card's THINK steps. For more than ~4 icons use the two-stage agent workflow (Speed). Never redraw icons the user already approved (KEEP-1). End with icon-studio. |
+| **icon-studio** | A page where the user judges icons: each icon beside its old version when it's a rework, 1×/2×/4×, x-ray toggle with legend, dark mode, Good/Bad (Better/Worse) and a comment per icon. The feedback comes back to you. | `icon.py studio <svgs> --style S [--before old_dir] --title T -o studio.html`. **In claude.ai:** publish it as an artifact, then declare its capabilities `{"db": {"rules": [{"path": "", "read": "view", "write": "interact"}]}, "downloads": true}` (the page uses `claude.use('db')` for votes and `claude.use('downloads')` for Export); read the votes with the artifact's `db_list` on collection `studio` (doc id `<session>__<icon>`, fields verdict, note, hash). **Elsewhere:** open the file; the user presses Export feedback and pastes or attaches the JSON; read it with `icon.py feedback <file>`. A vote whose hash no longer matches the icon is stale: the icon was redrawn after it. |
+
+After feedback: bad icons are fixed (or their idea changed after two rejections, IDEA-4), good icons are frozen (KEEP-1), and every comment that states a rule goes into references/rules.md and the card.
+
+## Styles
+
+| Size | Grid | Stroke (usual) | File |
+|---|---|---|---|
+| S | 16 | 1.4 | `styles/s-16.json` |
+| M | 24 | 1.6 | `styles/m-24.json` |
+| L | 32 | 1.6 | `styles/l-32.json` |
+
+Stroke is variable: a set can use another stroke on the same grid. Pass `--stroke 1.4` (or any width) to any command; the stroke-based limits (gaps, openings, safe zone, cut) follow it, the sizes stay. When the user has reference icons, `icon.py profile` learns their exact style instead.
+
 ## Numbers to keep in view (16px frame; scale with the grid)
 
 | What | Value |
 |---|---|
-| Safe zone around a stroke | half a stroke clear (0.6 at 1.2); two facing arcs may share half of that |
+| Safe zone around a stroke | half a stroke clear (0.7 at 1.4), measured exactly (`safeline`); no exceptions for facing arcs |
 | Clear space you aim for | 1.0 |
 | Cut around a second icon | one stroke width clear on every side (1.2) |
 | Second icon | 40–55% of the frame across (6.5–9 at 16), deep in its corner |

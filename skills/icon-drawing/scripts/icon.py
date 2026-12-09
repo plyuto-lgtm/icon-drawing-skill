@@ -762,6 +762,17 @@ def starter(grid=24, stroke=1.5, name="starter"):
                 radii=[], center=dict(tolerance=round(g / 48, 2)), detail=dict(strokes=[1, 7], features=[0, 18], length=[g * 0.5, g * 4.5]), rules=[])
 
 
+def with_stroke(P, sw):
+    """the same style at another stroke: stroke-based numbers (gaps, openings) follow the stroke; sizes stay"""
+    P = dict(P)
+    k = sw / float(P.get("stroke") or sw)
+    P["stroke"] = sw
+    for key in ("min_gap", "min_counter"):
+        if key in P:
+            P[key] = round(float(P[key]) * k, 3)
+    return P
+
+
 DEFAULT = starter()
 
 
@@ -2072,7 +2083,7 @@ def expand(paths):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("profile", "check", "xray", "render", "slot", "balance", "clip", "soften", "set", "make", "widen"))
+    ap.add_argument("cmd", choices=("profile", "check", "review", "xray", "studio", "feedback", "render", "slot", "balance", "clip", "soften", "set", "make", "widen"))
     ap.add_argument("--clear", type=float, default=None, help="clip: clear space kept between the trimmed line ends and the second icon (default: half the stroke width, the designer's cut rule)")
     ap.add_argument("--box", help="clip: x0,y0,x1,y1 instead of the box around the badge")
     ap.add_argument("--cutter", help="clip: data-part names (comma separated) that cut, instead of the badge")
@@ -2085,7 +2096,10 @@ def main():
     ap.add_argument("--step", type=float, default=0.25, help="balance: round the move to this step (0 = exact)")
     ap.add_argument("svgs", nargs="*")
     ap.add_argument("--grid", type=float, help="profile without references: grid size")
-    ap.add_argument("--stroke", type=float, help="profile without references: stroke width")
+    ap.add_argument("--stroke", type=float, help="stroke width: overrides the style's stroke (stroke is variable per set); for profile without references, the starting stroke")
+    ap.add_argument("--before", help="studio: folder with the old versions of reworked icons (same file names)")
+    ap.add_argument("--title", help="studio/review: page title")
+    ap.add_argument("--session", help="studio: id that ties votes to this run (default: from the title)")
     ap.add_argument("--style", help="style profile json")
     ap.add_argument("--name", help="profile name (profile)")
     ap.add_argument("--drawn", action="store_true", help="icons are newly drawn: also check coordinate snapping")
@@ -2094,6 +2108,12 @@ def main():
     ap.add_argument("-q", "--quiet", action="store_true", help="print only icons with ERROR/WARN/NOTE, and only those lines")
     ap.add_argument("-o", "--out")
     o = ap.parse_args()
+    if o.cmd == "feedback":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import studio as _st
+        for pth in o.svgs:
+            print(_st.feedback_summary(pth))
+        return 0
     files = expand(o.svgs)
     if o.cmd == "widen":
         for pth in files:
@@ -2138,6 +2158,8 @@ def main():
         P = dict(DEFAULT)
         if o.style:
             P.update(json.load(open(o.style)))
+        if o.stroke:
+            P = with_stroke(P, o.stroke)
         P["safe_stroke"] = max(float(P.get("safe_stroke", 2)), 2.0)
         As_ = [analyse(load(p_)) for p_ in files]
         Fs_ = [findings(A_, P, True) for A_ in As_]
@@ -2290,6 +2312,8 @@ def main():
     P = dict(DEFAULT)
     if o.style:
         P.update(json.load(open(o.style)))
+    if o.stroke:  # stroke is variable per set: the same grid can be drawn at 1.4 or 1.6
+        P = with_stroke(P, o.stroke)
     # locked: the safe zone (a band twice the stroke width) is a hard rule; no style profile can lower it
     P["safe_stroke"] = max(float(P.get("safe_stroke", 2)), 2.0)
     if not As:
@@ -2309,10 +2333,32 @@ def main():
         family_notes(As, Fs, P)
     SAFE_CODES = ("density", "safeline", "overlap", "lap", "dot-hit", "clip", "arrow-min")
     blocked = [A["name"] for A, F in zip(As, Fs) if any(l == "error" and c in SAFE_CODES or (c in ("overlap", "lap") and l in ("error", "warn")) for l, c, _ in F)]
-    if o.cmd == "xray" and blocked and not o.force:
+    if o.cmd in ("xray", "studio") and blocked and not o.force:
         # the safe zone is a hard gate: a page with a broken safe zone is never handed to the designer
         print("BLOCKED: the safe zone around a stroke is broken in " + ", ".join(blocked) + ". Fix them (or pass --force to look at the page yourself; never publish it).")
         return 2
+    if o.cmd in ("review", "studio"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import studio as _st
+    if o.cmd == "review":
+        print(_st.review_table(As, Fs, "md"))
+        if o.out:
+            _st.review_page(As, Fs, P, o.out, o.title or "Icon review")
+            print(f"wrote {o.out}")
+        return 1 if any(l == "error" for F in Fs for l, _, _ in F) else 0
+    if o.cmd == "studio":
+        befores = {}
+        if o.before:
+            for A in As:
+                op = os.path.join(o.before, A["name"] + ".svg")
+                if os.path.exists(op) and open(op).read().strip() != A["raw"].strip():
+                    Ao = analyse(load(op))
+                    befores[A["name"]] = (Ao, findings(Ao, P, False))
+        out_ = o.out or "studio.html"
+        ses, n, n_re = _st.studio(As, Fs, P, out_, card, LEGEND, befores, o.title or "Icon studio", o.session)
+        print(f"wrote {out_}: {n} icons ({n_re} with the old version beside them), session '{ses}'. "
+              "Publish it as an artifact with a database so votes come back (collection 'studio'), or open it locally and ask for Export feedback.")
+        return 0
     if o.cmd == "xray":
         base = os.path.splitext(o.out or "xray.html")[0]
         xray_page(As, Fs, P, base + ".html")

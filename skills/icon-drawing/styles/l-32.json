@@ -3,8 +3,8 @@
  "join": "round",
  "margin_min": 0.4,
  "margin_abs": 0.2,
- "min_gap": 1.0,
- "min_counter": 1.3,
+ "min_gap": 1.14,
+ "min_counter": 1.49,
  "snap": 0.5,
  "edges_on_half_grid": 0.79,
  "safe_stroke": 2,
@@ -98,48 +98,48 @@
   "box_centered": 19,
   "trimmed_centered": 16
  },
- "name": "hud",
+ "name": "L \u00b7 32px",
  "icons": 0,
- "grid": 24.0,
- "stroke": 1.4,
+ "grid": 32.0,
+ "stroke": 1.6,
  "radii": [
-  2.0
+  3.0
  ],
  "size": {
-  "median": 21.3,
-  "min": 16.8,
-  "max": 23.4,
-  "simple_min": 15.3
+  "median": 28.4,
+  "min": 22.4,
+  "max": 31.2,
+  "simple_min": 20.4
  },
  "keylines": {
-  "circle": 22.0,
-  "square": 20.0,
+  "circle": 30.4,
+  "square": 27.6,
   "landscape": [
-   21.0,
-   17.0
+   28.4,
+   24.4
   ],
   "portrait": [
-   17.0,
-   21.0
+   24.4,
+   28.4
   ],
-  "radius": 2.5,
+  "radius": 3,
   "rings": [
-   12,
-   4
+   16,
+   5.33
   ]
  },
  "detail": {
   "strokes": [
    1,
-   14
+   16
   ],
   "features": [
    1,
-   24
+   28
   ],
   "length": [
-   21.6,
-   140.0
+   28.8,
+   190.0
   ]
  },
  "set_memory": {
@@ -150,16 +150,15 @@
    "round": 1
   },
   "stroke": {
-   "1.4": 1
+   "1.6": 1
   },
   "dot": {
-   "1.86": 1
+   "2.13": 1
   },
   "radii": {
-   "2.0": 1
+   "3.0": 1
   },
-  "arrow_barb": 4.2
+  "arrow_barb": 5.2
  },
- "approved": [],
- "note": "HUD icons for the keyboard device (drum sounds). 24 grid, stroke 1.4: sizes are the S set scaled by 1.5, stroke-based numbers (gaps, cuts, safe zone, dots) stay as at S."
+ "note": "L: 32 grid, stroke 1.6 (variable: pass --stroke). Sizes are S scaled by 2; the radius is a starting value: profile the set from references to learn its own."
 }

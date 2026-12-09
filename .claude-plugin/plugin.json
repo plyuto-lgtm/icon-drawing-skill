@@ -1,0 +1,8 @@
+{
+  "name": "icon-drawing",
+  "version": "1.0.0",
+  "description": "Draw, check, review and judge SVG stroke icons: a one-page rule card, an x-ray tool, an exact safe-line gate, and an icon studio whose feedback comes back to Claude.",
+  "author": { "name": "plyuto-lgtm" },
+  "repository": "https://github.com/plyuto-lgtm/icon-drawing-skill",
+  "keywords": ["icons", "svg", "design", "icon-set", "review"]
+}
