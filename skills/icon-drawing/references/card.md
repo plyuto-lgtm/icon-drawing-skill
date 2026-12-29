@@ -97,7 +97,7 @@ Fix any weak answer before shipping, even when `make` is clean. If you can't fix
 - `BAL-6` WHEN none of the above applies → centre the outer box. Quadrant weights are not used. § Optical balance
 
 ## Check finding → rule
-`safeline`/`density`/`overlap`/`lap` → ALL-2 · `gap` → CUT-1 · `counter` → ALL-3 · `sharp` → CURVE-2 · `radius` → CURVE-1 · `kink` → ALL-1 · `arrow` → ARROW-1 · `ring` → BADGE-3 · `badge-size` → BADGE-1 · `inner` → LEVEL-3 · `details` → LEVEL-2 · `dot` → GLYPH-4 · `small` → SIZE-2/3 · `partial-cut`/`nub` → CUT-4
+`safeline`/`density`/`overlap`/`lap` → ALL-2 · `gap`/`uncut` → CUT-1 · `counter` → ALL-3 · `sharp` → CURVE-2 · `radius` → CURVE-1 · `kink` → ALL-1 · `arrow` → ARROW-1 · `ring` → BADGE-3 · `badge-size` → BADGE-1 · `inner` → LEVEL-3 · `details` → LEVEL-2 · `dot` → GLYPH-4 · `small` → SIZE-2/3 · `partial-cut`/`nub` → CUT-4
 
 ## Workflow for a batch
 1. Per icon, write the THINK "before drawing" notes (steps 1–6), with the rule IDs you expect to apply.

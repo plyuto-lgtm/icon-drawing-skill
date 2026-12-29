@@ -746,6 +746,37 @@ def analyse(ic):
 
 # ---------------------------------------------------------------- findings
 
+def uncut_crossings(strokes, levels, sw, masked_cut=False):
+    """Where the second icon runs into a primary stroke that was never cut for it. Allowed: a primary line that ends on
+    the second icon (inject, a slash's connected side) and a ring badge laid over the primary's corner."""
+    if masked_cut or "badge" not in levels:
+        return []
+    pts = lambda sp: np.array([x.point(t) for x in sp if x.length() > 1e-6 for t in np.linspace(0, 1, max(2, int(x.length() / 0.1) + 1))])
+    prim = [sp for sp, lv in zip(strokes, levels) if lv != "badge" and sp.length() >= 0.1]
+    badge = [sp for sp, lv in zip(strokes, levels) if lv == "badge" and sp.length() >= 0.1]
+    if not prim or not badge:
+        return []
+    boxes = [sp.bbox() for sp in prim]
+    corners = [complex(x, y) for x in (min(b[0] for b in boxes), max(b[1] for b in boxes))
+               for y in (min(b[2] for b in boxes), max(b[3] for b in boxes))]
+    hits = []
+    for bd in badge:
+        x0, x1, y0, y1 = bd.bbox()
+        ring = abs(bd.start - bd.end) < 0.05 and len(bd) >= 2 and all(kind(x) != "line" for x in bd)
+        if ring and any(x0 <= c.real <= x1 and y0 <= c.imag <= y1 for c in corners):
+            continue
+        b = pts(bd)
+        for sp in prim:
+            p = pts(sp)
+            near = p[np.abs(p[:, None] - b[None, :]).min(axis=1) < 0.12]
+            if abs(sp.start - sp.end) >= 0.05:
+                near = near[(np.abs(near - sp.start) > sw) & (np.abs(near - sp.end) > sw)]
+            for z in near:  # one hit per place
+                if all(abs(z - h) > 2 * sw for h in hits):
+                    hits.append(complex(z))
+    return hits
+
+
 def keylines(live, square=None, land=None):
     """Outer sizes of the four key shapes. Circles fill the live area; squares and rectangles sit inside it."""
     sq = square or round(live * 0.9 * 2) / 2
@@ -1037,6 +1068,10 @@ def findings(A, P, drawn=False):
     if A.get("grazes"):
         add("warn", "partial-cut", f"{len(A['grazes'])} dirty cut(s): the cut shaves the side of a line or bites a notch out of it instead of severing it. Cut the line all the way across, remove it there entirely, or move the second icon")
         A["marks"] += [("bad", z) for z in A["grazes"]]
+    uncut = uncut_crossings(A["strokes"], A["levels"], sw, A.get("has_cut"))
+    if uncut:
+        A["marks"] += [("bad", z) for z in uncut]
+        add("error", "uncut", f"the second icon runs into the primary in {len(uncut)} place(s), first at {f(uncut[0].real)},{f(uncut[0].imag)}: cut the primary around it (icon.py clip)")
     badge_ends = [(sp.start, sp.end) for sp, lv in zip(A["strokes"], A["levels"]) if lv == "badge"]
     cutw = [kw for kp, kw in A["knock"] if kw > sw and any(abs(kp.start - a_) < 0.05 and abs(kp.end - b_) < 0.05 for a_, b_ in badge_ends)]  # cuts centered on the second icon
     if cutw and max(cutw) < 3 * sw - 0.05:

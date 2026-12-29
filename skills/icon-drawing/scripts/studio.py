@@ -23,7 +23,7 @@ AREAS = [
     ("Size", "SIZE-1/3", ("size", "margin", "set")),
     ("Detail", "LEVEL-2/3", ("inner", "details", "detail", "levels")),
     ("Curves", "CURVE-1/2", ("sharp", "rounding", "radius")),
-    ("Cuts", "CUT-1/4", ("partial-cut", "nub", "cut-shape", "cut", "clip", "gap")),
+    ("Cuts", "CUT-1/4", ("uncut", "partial-cut", "nub", "cut-shape", "cut", "clip", "gap")),
     ("Badge", "BADGE-1/3", ("badge-size", "ring")),
     ("Arrows", "ARROW-1", ("arrow", "arrow-min")),
     ("Dots", "GLYPH-4", ("dots", "dot-size", "dot", "dot-hit")),
