@@ -6,7 +6,7 @@ argument-hint: <svg files or folder> [--before old_folder] [--style ...] [--titl
 Use the icon-drawing skill. Icon studio for: $ARGUMENTS
 
 **Make the studio**
-1. Pick the style as in /review. For reworked icons, pass `--before <folder with the old versions>`: an icon is shown beside its old version only when the file changed.
+1. Pick the style as in /review-icons. For reworked icons, pass `--before <folder with the old versions>`: an icon is shown beside its old version only when the file changed.
 2. Run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/icon-drawing/scripts/icon.py studio <files> --style <style> [--stroke W] [--before DIR] --title "<set name>" -o studio.html`. Note the session id it prints.
 3. Deliver it:
    - **In claude.ai (artifacts available):** publish studio.html as an artifact, then declare its capabilities: a database (`db` with rule path "", read view, write interact) for the votes and `downloads` for the Export button. The votes then come back to you. Tell the user to vote and say "done".

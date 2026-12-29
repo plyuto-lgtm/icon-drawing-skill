@@ -6,7 +6,7 @@ A Claude skill and plugin for drawing, checking, reviewing and judging SVG strok
 
 | Command | What it does |
 |---|---|
-| `/review` | Checks icons against the rules: one row per icon and one column per rule area (safe line, build, size, detail, curves, cuts, badge, arrows, dots, balance). Each cell is ✓ or the worst finding with its rule ID. |
+| `/review-icons` | Checks icons against the rules: one row per icon and one column per rule area (safe line, build, size, detail, curves, cuts, badge, arrows, dots, balance). Each cell is ✓ or the worst finding with its rule ID. |
 | `/xray` | Shows icons with their x-ray (lines, arcs, joins, safe zones, keylines, bounds, centres) and a legend, with a 1×/2×/4× size toggle and notes per icon. |
 | `/create-icon` | Draws new icons by the full workflow: pre-flight, composition plan, draw, check (3 rounds at most), critic pass. It ends in the studio. |
 | `/icon-studio` | Opens a page for judging icons: each new icon beside its old version, 1×/2×/4×, x-ray toggle, dark mode, Good/Bad and a comment per icon. The feedback goes back to Claude (see below). |
@@ -39,7 +39,7 @@ Stroke is variable: pass `--stroke W` to any command. The stroke-based limits (g
 
 ```
 .claude-plugin/plugin.json      plugin manifest (Claude Code)
-commands/                       /review, /xray, /create-icon, /icon-studio
+commands/                       /review-icons, /xray, /create-icon, /icon-studio
 skills/icon-drawing/
   SKILL.md                      workflow, triggers, commands, styles
   references/card.md            one-page rule card: ID / WHEN / → DO, THINK steps, finding → rule table
