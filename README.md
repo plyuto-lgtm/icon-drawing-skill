@@ -2,7 +2,7 @@
 
 A Claude skill that draws and reviews SVG stroke icons in your style. It checks every drawing as geometry and as an image before you see it.
 
-<img src="docs/xray.png" width="340" alt="X-ray of a flag icon: lines, arcs, joins, safe zone and 1×, 2×, 3× previews">
+<img src="docs/xray.png" alt="X-ray of a calendar-check icon, correct and with mistakes marked in red">
 
 ## Commands
 
