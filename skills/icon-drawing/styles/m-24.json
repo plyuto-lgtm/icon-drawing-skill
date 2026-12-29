@@ -11,7 +11,7 @@
  "dot_scale": 1.33,
  "locked": {
   "safe_stroke": 2,
-  "rule": "Safe zone = a band twice the stroke width around every stroke; nothing enters it unless the strokes join. Hard gate: no page or file leaves with a breach. Locked: a profile cannot lower it."
+  "rule": "Safe zone = a band twice the stroke width around every stroke; nothing enters it unless the strokes join. Facing arcs: half. Hard gate: no page or file leaves with a breach. Locked: a profile cannot lower it."
  },
  "radii_reduced": [
   1.25,

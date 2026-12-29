@@ -35,7 +35,7 @@ Fix any weak answer before shipping, even when `make` is clean. If you can't fix
 
 ## ALL: always, for every icon
 - `ALL-1` WHEN drawing anything → one grid, one stroke, round caps and joins; build from lines and arcs, tangent where they meet; no piece shorter than the stroke between two corners. § Construction
-- `ALL-2` WHEN two bits of ink come within the safe line (0.7 clear at S) → they must be one join of at least 40°, or within 2.1 (1.5 strokes) of a join or sharp tip. Anything else (two strokes that come close without joining, a stroke folding back on itself, a line meeting a curve at a shallow angle, a thin lens) is a hard error, `safeline`. Aim for about 1.0–1.4 clear. There is no half allowance for facing arcs. § Density
+- `ALL-2` WHEN two bits of ink come within the safe line (0.7 clear at S) → they must be one join of at least 40°, or within 2.1 (1.5 strokes) of a join or sharp tip. Anything else (two strokes that come close without joining, a stroke folding back on itself, a line meeting a curve at a shallow angle, a thin lens) is a hard error, `safeline`. Aim for about 1.0–1.4 clear. Exception: two arcs bulging towards each other need only half (0.35 at S), never for a cut. § Density
 - `ALL-3` WHEN you finish a round → look at the 1x tile: merged lines, parts under 2 strokes long, closed counters (under about 1 stroke) or an unreadable idea mean simplify. § At real size
 - `ALL-4` WHEN any part changes → rebalance (`make` does it) and look again. § Optical balance 6
 

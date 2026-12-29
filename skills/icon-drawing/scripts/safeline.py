@@ -9,13 +9,18 @@ One definition, two numbers:
   angle, and two separate strokes don't. Right at a join or a sharp tip, ink may merge up to TIP strokes from it
   (the way between the two points is at most 2 x TIP strokes): that is the join itself, nothing more.
 
+One exception, facing arcs: two arcs that bulge towards each other (a head over shoulders, two heads side by side)
+come closest at one point only, so half the safe line (a quarter stroke of clear space) is enough between them.
+Nested or parallel arcs, and a line near an arc, keep the full safe line.
+
 Everything else is a breach: two strokes that come close without joining, the arms of an acute join beyond the
-join, a stroke folding back on itself, a dot near a line. There is no per-case allowance (no half rule for arcs,
-no blind radius around joins), so what it accepts is exactly what the definition says.
+join, a stroke folding back on itself, a dot near a line. Apart from facing arcs there is no per-case allowance
+(no blind radius around joins), so what it accepts is exactly what the definition says.
 """
 import math
 import numpy as np
 from scipy.spatial import cKDTree
+from svgpathtools import Arc
 
 STEP = 0.1       # sampling step along every centerline (px)
 TOUCH = 0.12     # points of different strokes this close are joined (T, crossing)
@@ -25,11 +30,11 @@ TIP = 1.5        # x stroke: right at a join or sharp tip, ink may merge this fa
 
 def sample(strokes, step=STEP):
     """centerline points of every stroke and the edges between consecutive samples (per segment, no arc-length
-    inversion: fast and robust)"""
-    pts, sid, edges = [], [], []
+    inversion: fast and robust). ctr: the arc center of each sample, nan for anything that is not an arc"""
+    pts, sid, edges, ctr = [], [], [], []
     for k, sp in enumerate(strokes):
         if sp.length() < 0.1:  # a dot
-            pts.append(sp.start); sid.append(k)
+            pts.append(sp.start); sid.append(k); ctr.append(np.nan)
             continue
         base = len(pts)
         for x in sp:
@@ -40,17 +45,25 @@ def sample(strokes, step=STEP):
             ts = np.linspace(0, 1, n)[(1 if len(pts) > base else 0):]
             for t in ts:
                 pts.append(x.point(t)); sid.append(k)
+                ctr.append(x.center if isinstance(x, Arc) else np.nan)
         m = len(pts) - base
         edges += [(base + i, base + i + 1) for i in range(m - 1)]
         if abs(sp.start - sp.end) < 0.02:
             edges.append((base + m - 1, base))
-    return np.array(pts), np.array(sid), edges
+    return np.array(pts), np.array(sid), edges, np.array(ctr, dtype=complex)
+
+
+def facing(p, q, cp, cq):
+    """both points are on arcs, and each arc's center lies away from the other point: the arcs bulge towards each other"""
+    if np.isnan(cp) or np.isnan(cq):
+        return False
+    return ((cp - p) * (q - p).conjugate()).real < 0 and ((cq - q) * (p - q).conjugate()).real < 0
 
 
 def breaches(strokes, widths, sw, visible=None):
     """Return [(clear_px, needed_px, point)] for every place the safe line is broken.
     widths: stroke width per stroke (dots have their own). visible: optional bool mask per sample (cut ink)."""
-    P, S, E = sample(strokes)
+    P, S, E, C = sample(strokes)
     if visible is not None:
         keep = visible(P)
     else:
@@ -103,7 +116,9 @@ def breaches(strokes, widths, sw, visible=None):
                 continue
             seen.add(key)
             clear = abs(P[a] - P[b]) - rad[a] - rad[b]
-            out.append((clear, sw / 2, (P[a] + P[b]) / 2))
+            need = sw / 4 if facing(P[a], P[b], C[a], C[b]) else sw / 2
+            if clear < need:
+                out.append((clear, need, (P[a] + P[b]) / 2))
     # keep the worst breach per neighbourhood
     out.sort(key=lambda x: x[0])
     picked = []

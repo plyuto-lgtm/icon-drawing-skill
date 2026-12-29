@@ -61,7 +61,7 @@ python3 scripts/icon.py widen <svgs>                                      # open
 
 ## The safe zone is a hard gate
 
-The safe zone is locked: no style profile can lower it, and the tool enforces at least twice the stroke width. Every stroke carries a safe zone: a band twice its width (half a stroke of clear space on each side, 0.7 at 1.4). No other stroke, dot, cap or badge may enter it unless the two really connect. "Connect" is measured exactly (`scripts/safeline.py`): the ink must be one continuous drawing turning no sharper than 40° between the two points, or both points must lie within 1.5 strokes of a join or sharp tip. There are no other exceptions. Aim for 1.0 clear; the safe zone is only the floor.
+The safe zone is locked: no style profile can lower it, and the tool enforces at least twice the stroke width. Every stroke carries a safe zone: a band twice its width (half a stroke of clear space on each side, 0.7 at 1.4). No other stroke, dot, cap or badge may enter it unless the two really connect. "Connect" is measured exactly (`scripts/safeline.py`): the ink must be one continuous drawing turning no sharper than 40° between the two points, or both points must lie within 1.5 strokes of a join or sharp tip. One exception: two arcs that bulge towards each other (a head over shoulders) need only half of it (0.35 at 1.4). Aim for 1.0 clear; the safe zone is only the floor.
 
 - Run `icon.py check --drawn` after every edit, including cuts, moves, rescales and soften. A safeline, density, overlap, lap or dot-hit finding means the icon is not done.
 - Never explain a breach away. "Slightly under", "it's a badge" and "it reads fine at 1x" don't count. Fix it by moving, shortening, scaling or dropping a part.
