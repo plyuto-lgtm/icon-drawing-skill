@@ -4,7 +4,7 @@ General composition principles, cut down to what still works inside a 16–24px 
 
 ## Principles
 
-1. **Visual weight is not area.** Weight comes from size, darkness (ink density), closed shapes, isolation and position. An isolated small element weighs more than the same element among others (a lone dot pulls hard). Elements higher up and further from the center weigh more. Diagonals feel more active than horizontals and verticals. Use this to predict where an icon will tip; `icon.py`'s quadrants measure the ink part of it.
+1. **Visual weight is not area.** Weight comes from size, darkness (ink density), closed shapes, isolation and position. An isolated small element weighs more than the same element among others (a lone dot pulls hard). Elements higher up and further from the center weigh more. Diagonals feel more active than horizontals and verticals. Use this to predict where an icon will tip.
 2. **Balance: symmetric by default, asymmetric on purpose.** Most interface icons are symmetric and therefore static and calm, which suits UI. An asymmetric icon (a pin, a bell with a badge, an arrow) balances one dominant element against lesser ones on the other side; it needs an explicit counterweight, not just centering by bounds.
 3. **Simplest reading wins (Prägnanz).** People see the simplest whole that fits the marks. Three circles over an arc becomes a paw; a ring with a stem becomes the letter a. Check what the simplest reading of the drawn marks is, not what was intended.
 4. **Closure lets you leave things out.** The eye completes a shape from enough of it, so a cut line, a three-quarter circle or an open corner still reads as the whole. That is what makes cuts and badges possible. Remove at structural points (a quadrant end, a corner), so the missing part is obvious to complete.
@@ -31,7 +31,7 @@ From Arnheim (Art and Visual Perception) and the work testing it (McManus et al.
   - **vertical orientation**: vertical forms weigh more than oblique ones.
 
   Closed shapes weigh more than open lines, and a line pointing at the edge adds size but little weight.
-- **Asymmetric balance works like a seesaw.** The heavier part sits nearer the fulcrum (the centre). Measure it with the quadrant weights, then judge by eye.
+- **Asymmetric balance works like a seesaw.** The heavier part sits nearer the fulcrum (the centre). Judge it by eye.
 - **The optical centre sits slightly above the geometric centre.** A shape centred by its box can look low, so heavy bottoms need a nudge up. Mats are wider at the bottom for this reason.
 - **Negative space has weight too.** Equal paddings inside a frame read as calm, and unequal ones as a mistake unless they are clearly intended. That is why the content inside a frame must sit in its middle, or on a clear grid position.
 - **Balance is perceived, not computed.** The tool's numbers point; the final call is the eye at 1x.
@@ -40,7 +40,7 @@ From Arnheim (Art and Visual Perception) and the work testing it (McManus et al.
 
 - At a normal viewing distance, one CSS px of a 16px icon is about 1.5–2 arcminutes. Normal (20/20) acuity resolves about 1 arcminute, so a single px is near the limit of what the eye separates. On a non-retina screen, anything under a px is drawn as grey, not as a line.
 - **Gaps:** a clear gap under about 1px merges at 1x. The safe zone is the floor; aim for 1.0 clear (Lucide's test is that a circle as wide as the stroke must fit in the gap).
-- **Parts:** a separate part shorter than about twice the stroke (2.4 at 1.2, 2.8 at 1.4) reads as a speck. Signs (plus, minus, x), arrow heads and text lines need at least 3px to read. The checker flags parts that are too small (`tiny`).
+- **Parts:** a separate part shorter than about twice the stroke (2.8 at 1.4) reads as a speck. Signs (plus, minus, x), arrow heads and text lines need at least 3px to read. The checker flags parts that are too small (`tiny`).
 - **Counters:** an enclosed hole under about 1.5px fills in. The checker flags it (`counter`).
 - **Density:** many close strokes turn into a dark blot. Blur the 1x preview, and if an area goes dark, remove detail (Lucide's blur test).
 - **Detail level:** a 16px icon is drawn for 16px. Detail that would read at 24 or 32 doesn't belong in it (Michelin: at 16px every detail must be at least 1px).

@@ -36,7 +36,7 @@ Fix any weak answer before shipping, even when `make` is clean. If you can't fix
 ## ALL: always, for every icon
 - `ALL-1` WHEN drawing anything → one grid, one stroke, round caps and joins; build from lines and arcs, tangent where they meet; no piece shorter than the stroke between two corners. § Construction
 - `ALL-2` WHEN two bits of ink come within the safe line (0.7 clear at S) → they must be one join of at least 40°, or within 2.1 (1.5 strokes) of a join or sharp tip. Anything else (two strokes that come close without joining, a stroke folding back on itself, a line meeting a curve at a shallow angle, a thin lens) is a hard error, `safeline`. Aim for about 1.0–1.4 clear. There is no half allowance for facing arcs. § Density
-- `ALL-3` WHEN you finish a round → look at the 1x tile: merged lines, closed counters (under about 1 stroke) or an unreadable idea mean simplify. § At real size
+- `ALL-3` WHEN you finish a round → look at the 1x tile: merged lines, parts under 2 strokes long, closed counters (under about 1 stroke) or an unreadable idea mean simplify. § At real size
 - `ALL-4` WHEN any part changes → rebalance (`make` does it) and look again. § Optical balance 6
 
 ## IDEA: before the first coordinate
@@ -61,7 +61,7 @@ Fix any weak answer before shipping, even when `make` is clean. If you can't fix
 
 ## CURVE: rounding and arcs
 - `CURVE-1` WHEN rounding a corner → use the set radius r2, or the reduced r1.25/0.75 for small parts. Pills are fully round. Use no other radius. § Soft rules
-- `CURVE-2` WHEN a corner is acute (under 80°) → soften it by 0.5–1. Small concave figures (stars, sparkles) stay sharp, and small convex ones (a play triangle) round about 1. § Size, Soft rules
+- `CURVE-2` WHEN a corner is acute (under 80°) → soften it by 0.5–1. Small concave figures (stars, sparkles) stay sharp, and small convex ones (a play triangle) round about 1. A small closed figure encloses at least 12px² at S. § Size, Soft rules
 - `CURVE-3` WHEN drawing a dome, shoulder or bowl → use 1/3 to 2/5 of a circle, not a half circle. § Size
 - `CURVE-4` WHEN two curves run close → let them meet at a clear angle or keep them well apart. Curves never shadow each other. § Size
 
@@ -86,7 +86,7 @@ Fix any weak answer before shipping, even when `make` is clean. If you can't fix
 - `GLYPH-1` WHEN drawing x, +, −, =, check, #, @, *, ?, !, digits or letters → use the form people read, on one construction (one cap height, true arcs, even gaps). It scales as a whole. § Size, Soft rules
 - `GLYPH-2` WHEN drawing a check → make the long arm about 1.7 times the short arm. § Soft rules
 - `GLYPH-3` WHEN drawing braces or brackets → round points made of two small arcs. § Soft rules
-- `GLYPH-4` WHEN placing dots → only where they carry meaning. Draw them as zero-length lines at stroke 1.86, clear of lines, and kept on their grid. § Size, Soft rules
+- `GLYPH-4` WHEN placing dots → only where they carry meaning. Draw them as zero-length lines at 1.33× the stroke (1.86 at S), clear of lines, and kept on their grid. § Size, Soft rules
 
 ## BAL: balance (`make` runs `balance --by auto`)
 - `BAL-1` WHEN the icon is combined → centre the main shape as it stood before the cut; the badge hangs. § Optical balance
@@ -101,6 +101,6 @@ Fix any weak answer before shipping, even when `make` is clean. If you can't fix
 
 ## Workflow for a batch
 1. Per icon, write the THINK "before drawing" notes (steps 1–6), with the rule IDs you expect to apply.
-2. Draw all your icons in one generator script and run `make` on the whole group. That is one round.
+2. Draw all your icons in one generator script (file format: references/svg.md) and run `make` on the whole group. That is one round.
 3. Look at the sheet with the whole group and the shared anchors beside it, and run the THINK critic pass. Then use the findings → rules table.
 4. Three rounds at most: `make` refuses a fourth. Then report each icon with its idea and anything still weak, citing rule IDs.

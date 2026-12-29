@@ -8,7 +8,7 @@ A Claude skill and plugin for drawing, checking, reviewing and judging SVG strok
 |---|---|
 | `/review-icons` | Checks icons against the rules: one row per icon and one column per rule area (safe line, build, size, detail, curves, cuts, badge, arrows, dots, balance). Each cell is ✓ or the worst finding with its rule ID. |
 | `/xray` | Shows icons with their x-ray (lines, arcs, joins, safe zones, keylines, bounds, centres) and a legend, with a 1×/2×/4× size toggle and notes per icon. |
-| `/create-icon` | Draws new icons by the full workflow: pre-flight, composition plan, draw, check (3 rounds at most), critic pass. It ends in the studio. |
+| `/create-icon` | Draws new icons by the full workflow: THINK steps, composition plan, draw, check (3 rounds at most), critic pass. It ends in the studio. |
 | `/icon-studio` | Opens a page for judging icons: each new icon beside its old version, 1×/2×/4×, x-ray toggle, dark mode, Good/Bad and a comment per icon. The feedback goes back to Claude (see below). |
 
 The skill also triggers on its own whenever the work is about icons: "make an icon for X", a list of icon names, pasted SVG, a Figma link to icons, "why does this look off-centre?".
@@ -45,6 +45,8 @@ skills/icon-drawing/
   references/card.md            one-page rule card: ID / WHEN / → DO, THINK steps, finding → rule table
   references/rules.md           the full rules, with reasons
   references/composition.md     composition and balance notes
+  references/svg.md             SVG format
+  references/batch.md           batches, agents, set memory
   scripts/icon.py               profile, check, review, xray, studio, feedback, make, balance, clip, soften, ...
   scripts/safeline.py           exact safe-line gate
   scripts/studio.py             studio page and review table
